@@ -89,43 +89,54 @@ def make_figure_1():
             fontsize=11, fontweight="bold", color="#922b21")
 
     # Outer Q_7 box
-    q7_box = FancyBboxPatch((5.2, 2.0), 4.55, 6.85, boxstyle="round,pad=0.15,rounding_size=0.22",
+    q7_box = FancyBboxPatch((5.15, 1.98), 4.65, 6.90, boxstyle="round,pad=0.15,rounding_size=0.22",
                             facecolor="#fffaf0", edgecolor="#922b21", linewidth=1.6, linestyle="--")
     ax.add_patch(q7_box)
-    ax.text(7.48, 8.58, r"$\mathcal{Q}_7 = \mathrm{QCONE}_7 \cap \mathrm{MET}_7$  (851 / 853 graphs)",
-            ha="center", va="center", fontsize=9.3, fontweight="bold", color="#922b21")
+    ax.text(7.48, 8.62, r"$\mathcal{Q}_7 = \mathrm{QCONE}_7 \cap \mathrm{MET}_7$  (851 / 853 graphs)",
+            ha="center", va="center", fontsize=9.2, fontweight="bold", color="#922b21")
 
-    # Inside Q_7: M_7^{q,+} containing incomparable POLY_7 and M_7^{cb}
-    mq_box = FancyBboxPatch((5.45, 3.35), 4.05, 4.75, boxstyle="round,pad=0.12,rounding_size=0.18",
-                            facecolor="#f4f8fb", edgecolor="#1b4f72", linewidth=1.4)
+    # Right/upper M_7^{q,+} region inside Q_7 (overlaps POLY_7 & encloses M_7^{cb,+}, NOT enclosing all of POLY_7)
+    mq_box = FancyBboxPatch((6.82, 3.68), 2.82, 4.48, boxstyle="round,pad=0.10,rounding_size=0.20",
+                            facecolor=(0.91, 0.95, 0.99, 0.45), edgecolor="#1b4f72", linewidth=1.5, zorder=2)
     ax.add_patch(mq_box)
-    ax.text(7.48, 7.82, r"$\mathcal{M}_7^{\mathrm{q},+}$ (Bipartite + Subspace + Bell)",
-            ha="center", va="center", fontsize=9.0, fontweight="bold", color="#1b4f72")
+    ax.text(8.23, 7.90, r"$\mathcal{M}_7^{\mathrm{q},+}$ (quantum, $S(i|j)\geq 0$)",
+            ha="center", va="center", fontsize=8.8, fontweight="bold", color="#1b4f72", zorder=5)
 
-    # Rem #4 badge inside M_7^{q,+} above both POLY_7 and M_7^{cb}
-    rem_box = FancyBboxPatch((6.15, 6.32), 2.65, 1.05, boxstyle="round,pad=0.08,rounding_size=0.15",
-                             facecolor="#fef3c7", edgecolor="#b9770e", linewidth=1.5)
+    # Rem #4 witness badge inside M_7^{q,+} strictly outside POLY_7 and M_7^{cb}
+    rem_box = FancyBboxPatch((6.98, 6.32), 2.50, 1.15, boxstyle="round,pad=0.08,rounding_size=0.15",
+                             facecolor="#fef3c7", edgecolor="#b9770e", linewidth=1.5, zorder=4)
     ax.add_patch(rem_box)
-    ax.text(7.48, 7.02, r"$\mathrm{Rem\ \#4}$ (G800)", ha="center", va="center",
-            fontsize=9.2, fontweight="bold", color="#9a3412")
-    ax.text(7.48, 6.60, r"$\kappa_{\mathrm{POLY}}=\frac{17}{16},\ \kappa_{\mathrm{CB}^+}=\frac{13}{12},\ \kappa_{\mathrm{q},+}=1$",
-            ha="center", va="center", fontsize=8.0, color="#334155")
+    ax.text(8.23, 7.12, r"$\mathrm{Rem\ \#4}$ (G800)", ha="center", va="center",
+            fontsize=9.0, fontweight="bold", color="#9a3412", zorder=5)
+    ax.text(8.23, 6.66, r"$\kappa_{\mathrm{POLY}}=\frac{17}{16},\ \kappa_{\mathrm{CB}^+}=\frac{13}{12},\ \kappa_{\mathrm{q},+}=1$",
+            ha="center", va="center", fontsize=7.9, color="#334155", zorder=5)
 
-    # POLY_7 and CB_7 incomparable ovals/boxes
-    poly7_box = FancyBboxPatch((5.65, 3.65), 1.72, 2.05, boxstyle="round,pad=0.08,rounding_size=0.15",
-                               facecolor="#ecfdf5", edgecolor="#117864", linewidth=1.3)
-    cb7_box = FancyBboxPatch((7.60, 3.65), 1.72, 2.05, boxstyle="round,pad=0.08,rounding_size=0.15",
-                             facecolor="#eff6ff", edgecolor="#1d4ed8", linewidth=1.3)
+    # Transversely overlapping incomparable POLY_7 and M_7^{cb} cones inside Q_7
+    poly7_box = FancyBboxPatch((5.34, 2.82), 2.46, 2.95, boxstyle="round,pad=0.08,rounding_size=0.18",
+                               facecolor=(0.86, 0.98, 0.92, 0.62), edgecolor="#117864", linewidth=1.4, zorder=3)
+    cb7_box = FancyBboxPatch((6.95, 2.82), 2.55, 2.95, boxstyle="round,pad=0.08,rounding_size=0.18",
+                             facecolor=(0.88, 0.93, 1.00, 0.55), edgecolor="#1d4ed8", linewidth=1.4, zorder=3)
     ax.add_patch(poly7_box)
     ax.add_patch(cb7_box)
-    ax.text(6.51, 5.20, r"$\mathrm{POLY}_7$", ha="center", va="center", fontsize=9.4, fontweight="bold", color="#117864")
-    ax.text(6.51, 4.40, "112 pass\nPOLY$_7$ only\n(fail CB$_7$)", ha="center", va="center", fontsize=8.0, color="#334155")
-    ax.text(8.46, 5.20, r"$\mathcal{M}_7^{\mathrm{cb},+}$", ha="center", va="center", fontsize=9.4, fontweight="bold", color="#1d4ed8")
-    ax.text(8.46, 4.40, "22 pass\nCB$_7$ only\n(fail POLY$_7$)", ha="center", va="center", fontsize=8.0, color="#334155")
 
-    ax.text(7.48, 2.65, "703 graphs in $\\mathrm{POLY}_7 \\cap \\mathcal{M}_7^{\\mathrm{cb}}$;\n"
-                        "14 Rem in $\\mathcal{Q}_7 \\setminus (\\mathrm{POLY}_7 \\cup \\mathcal{M}_7^{\\mathrm{cb}})$.",
-            ha="center", va="center", fontsize=8.0, color="#475569")
+    # Inner M_7^{cb,+} subset inside M_7^{cb} \cap M_7^{q,+}
+    cbp7_box = FancyBboxPatch((7.90, 3.88), 1.46, 1.32, boxstyle="round,pad=0.06,rounding_size=0.14",
+                              facecolor=(0.82, 0.90, 1.00, 0.72), edgecolor="#1e40af",
+                              linewidth=1.1, linestyle=":", zorder=4)
+    ax.add_patch(cbp7_box)
+    ax.text(8.63, 4.86, r"$\mathcal{M}_7^{\mathrm{cb},+}$", ha="center", va="center",
+            fontsize=8.6, fontweight="bold", color="#1e40af", zorder=5)
+    ax.text(8.63, 4.26, r"$\subseteq \mathcal{M}_7^{\mathrm{cb}} \cap \mathcal{M}_7^{\mathrm{q},+}$",
+            ha="center", va="center", fontsize=7.5, color="#1e3a8a", zorder=5)
+
+    ax.text(6.08, 5.38, r"$\mathrm{POLY}_7$", ha="center", va="center", fontsize=9.3, fontweight="bold", color="#117864", zorder=5)
+    ax.text(6.08, 4.18, "112 fail\nCB$_7$ only", ha="center", va="center", fontsize=8.0, color="#14532d", zorder=5)
+    ax.text(8.63, 5.52, r"$\mathcal{M}_7^{\mathrm{cb}}$", ha="center", va="center", fontsize=9.3, fontweight="bold", color="#1d4ed8", zorder=5)
+    ax.text(8.63, 3.30, "22 fail POLY$_7$ only", ha="center", va="center", fontsize=7.8, color="#1e3a8a", zorder=5)
+    ax.text(7.37, 3.36, "703 in\n$\\cap$", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#0f172a", zorder=5)
+
+    ax.text(7.48, 2.34, "14 Rem in $\\mathcal{Q}_7 \\setminus (\\mathrm{POLY}_7 \\cup \\mathcal{M}_7^{\\mathrm{cb}})$ (6 in GHZ+$\\mathbb{F}_2^4$-spread)",
+            ha="center", va="center", fontsize=7.2, color="#475569")
 
     # Outside Q_7: QFail1 and QFail2!
     qf_box = FancyBboxPatch((5.08, 0.35), 4.80, 1.25, boxstyle="round,pad=0.1,rounding_size=0.16",
@@ -244,7 +255,7 @@ def make_figure_2():
     ax1 = fig.add_subplot(gs[0, 0])
     asymp = (5.0 - math.e) / 2.0
     ax1.axhline(asymp, color="#64748b", linestyle=":", linewidth=1.4,
-                label=rf"Exact asymptote $(5-e)/2 \approx {asymp:.6f}$")
+                label=rf"Conjectured asymptote $(5-e)/2 \approx {asymp:.6f}$")
 
     ax1.step(ms[2:], k_poly[2:], where="post", color="#117864", linewidth=2.2, zorder=3,
              label=r"$\kappa_{\mathrm{POLY}_{2m}}$ (monotone plateau on $(2k{-}1, 2k)$)")
@@ -259,22 +270,22 @@ def make_figure_2():
     ax1.plot(ms[even_mask], k_q[even_mask], "D", color="#1b4f72", markersize=5.8, zorder=5,
              label=r"Even $m$: $\kappa_{\mathcal{Q}_{2m}} = \kappa_{\mathrm{POLY}_{2m}}$")
 
-    # Annotate key exact fractions!
+    # Annotate key exact fractions (keeping clear of the dotted asymptote)!
     annots = [
-        (5, 12/11, r"$\frac{12}{11}$", (16, -4), "#922b21"),
-        (5, 9/8, r"$\frac{9}{8}$", (0, 12), "#117864"),
-        (6, 9/8, r"$\frac{9}{8}$", (8, -14), "#1b4f72"),
-        (7, 25/22, r"$\frac{25}{22}$", (10, -14), "#922b21"),
-        (7, 41/36, r"$\frac{41}{36}$", (-10, 12), "#117864"),
-        (9, 65/57, r"$\frac{65}{57}$", (8, -14), "#922b21"),
-        (9, 73/64, r"$\frac{73}{64}$", (-2, 13), "#117864"),
+        (5, 12/11, r"$\frac{12}{11}$", (16, -4), "#922b21", None),
+        (5, 9/8, r"$\frac{9}{8}$", (0, 12), "#117864", None),
+        (6, 9/8, r"$\frac{9}{8}$", (8, -14), "#1b4f72", None),
+        (7, 25/22, r"$\frac{25}{22}$", (10, -14), "#922b21", None),
+        (7, 41/36, r"$\frac{41}{36}$", (-10, 21), "#117864", dict(arrowstyle="-", color="#117864", lw=0.75)),
+        (9, 65/57, r"$\frac{65}{57}$", (8, -14), "#922b21", None),
+        (9, 73/64, r"$\frac{73}{64}$", (0, 18), "#117864", dict(arrowstyle="-", color="#117864", lw=0.75)),
     ]
-    for x, y, txt, off, col in annots:
+    for x, y, txt, off, col, arr in annots:
         ax1.annotate(txt, xy=(x, y), xytext=off, textcoords="offset points",
-                     ha="center", va="center", fontsize=8.8, color=col, fontweight="bold")
+                     arrowprops=arr, ha="center", va="center", fontsize=8.8, color=col, fontweight="bold")
 
     ax1.set_xlim(4.4, 18.6)
-    ax1.set_ylim(1.084, 1.150)
+    ax1.set_ylim(1.084, 1.153)
     ax1.set_xticks(range(5, 19))
     ax1.set_xlabel(r"Bipartition half-size $m$ ($n = 2m$ parties in $K_{m,m}-M$)", fontsize=10.5)
     ax1.set_ylabel(r"Optimal metric distortion $\kappa$", fontsize=10.5)
@@ -316,7 +327,7 @@ def make_figure_2():
                      ha="center", va="center", fontsize=7.8, color="#922b21", fontweight="bold")
 
     ax2.set_xlim(4.2, 18.2)
-    ax2.set_ylim(5e-9, 3.5e-1)
+    ax2.set_ylim(1.0e-9, 3.5e-1)
     ax2.set_xticks(odd_ms)
     ax2.set_xlabel(r"Odd half-size $m = 2k - 1$", fontsize=10.5)
     ax2.set_ylabel(r"Exact rational gap (log scale)", fontsize=10.5)
@@ -404,10 +415,12 @@ def make_figure_3():
                  xy=(1.125, 1.0), xytext=(1.076, 0.958),
                  arrowprops=dict(arrowstyle="->", color="#1d4ed8", lw=1.0),
                  fontsize=8.3, color="#1d4ed8", fontweight="bold")
-    ax1.annotate(r"$\mathrm{Rem\ \#4}$ (G800) + 4 others" + "\n" + r"$(\frac{17}{16}, \frac{13}{12})$, $\kappa_{\mathrm{q},+}=1$",
-                 xy=(17/16, 13/12), xytext=(1.022, 1.115),
+    ax1.annotate(r"$\mathrm{Rem\ \#4}$ (G800) + 4 others" + "\n"
+                 + r"$(\frac{17}{16}, \frac{13}{12}),\ \kappa_{\mathcal{Q}_7}=1$" + "\n"
+                 + r"($\kappa_{\mathrm{q},+}=1$ for 3/5: G800, G956, G957)",
+                 xy=(17/16, 13/12), xytext=(1.016, 1.118),
                  arrowprops=dict(arrowstyle="->", color="#b9770e", lw=1.1),
-                 fontsize=8.2, color="#9a3412", fontweight="bold")
+                 fontsize=7.9, color="#9a3412", fontweight="bold")
     ax1.annotate(r"$\mathrm{QFail1}$ (G708, $\frac{21}{20}$)" + "\n" + r"$\mathrm{QFail2}$ (G873, $\frac{41}{40}$)" + "\n" + r"+ G874 ($\mathcal{Q}_7$: $1$)",
                  xy=(9/8, 7/6), xytext=(1.060, 1.202),
                  arrowprops=dict(arrowstyle="->", color="#922b21", lw=1.2),
@@ -443,9 +456,9 @@ def make_figure_3():
     ax2.annotate(r"$\frac{71}{22} > 3$", xy=(5, 71/22), xytext=(4.35, 3.33),
                  arrowprops=dict(arrowstyle="->", color="#922b21", lw=1.0),
                  fontsize=9.0, fontweight="bold", color="#922b21")
-    ax2.annotate(r"Purification: $S([10])=0$", xy=(5, 0.0), xytext=(3.10, 1.48),
+    ax2.annotate(r"Purification: $S([10])=0$", xy=(5, 0.0), xytext=(4.42, 0.56),
                  arrowprops=dict(arrowstyle="->", color="#1b4f72", lw=1.0),
-                 fontsize=8.6, fontweight="bold", color="#1b4f72")
+                 ha="right", fontsize=8.4, fontweight="bold", color="#1b4f72")
 
     ax2.set_xlim(-0.2, 5.25)
     ax2.set_ylim(-0.15, 3.65)
@@ -455,7 +468,7 @@ def make_figure_3():
     ax2.set_title(r"(b) Why Odd $m=5$ Breaks the $\mathrm{POLY}_{10}$ Barrier",
                   fontsize=11.5, fontweight="bold", pad=10)
     ax2.grid(True, linestyle="--", alpha=0.35, color="#cbd5e1")
-    ax2.legend(loc="lower center", bbox_to_anchor=(0.38, 0.03), fontsize=7.6,
+    ax2.legend(loc="lower left", bbox_to_anchor=(0.02, 0.03), fontsize=7.5,
                frameon=True, facecolor="white", edgecolor="#cbd5e1")
 
     fig.subplots_adjust(left=0.065, right=0.98, top=0.90, bottom=0.12)

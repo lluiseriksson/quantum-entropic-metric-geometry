@@ -28,6 +28,7 @@
 \newcommand{\SUB}{\mathrm{SUB}}
 \newcommand{\VI}{\mathrm{VI}}
 \newcommand{\POLY}{\mathrm{POLY}}
+\newcommand{\POLYZ}{\mathrm{POLY}_6^{\mathrm{ZY}}}
 \newcommand{\CB}{\mathrm{CB}}
 \newcommand{\QCONE}{\mathrm{QCONE}}
 \newcommand{\Mcb}{\mathcal{M}^{\mathrm{cb}}}
@@ -44,7 +45,7 @@
 
 \title{\bfseries Quantum Entropic Metric Geometry:\\How Entanglement Reshapes Information Distance Cones}
 
-\author{Lluis Eriksson\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}; email: \texttt{editor@airr.science}. Manuscript licensed under CC-BY-4.0; verification code and Lean~4 proofs under MIT at \url{https://github.com/lluiseriksson/quantum-entropic-metric-geometry} (tag \texttt{v1.0.0}).}}
+\author{Lluis Eriksson\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}; email: \texttt{editor@airr.science}. Manuscript licensed under CC-BY-4.0; verification code and Lean~4 proofs under MIT at \url{https://github.com/lluiseriksson/quantum-entropic-metric-geometry} (tag \texttt{v1.0.1}).}}
 
 \date{November 28, 2026}
 
@@ -62,7 +63,7 @@ We establish the complete finite-party geometry and asymptotic obstruction theor
 \[
   \CUT_6 \subsetneq \SUB_6 \subseteq \VI_6 \subsetneq \POLY_6 \subsetneq \Mcbp_6 = \Mqp_6 = \MET_6,
 \]
-proved by enumerating all $296$ extreme rays of $\MET_6$ ($8$ $S_6$-orbits, all realized in $\CB_6^+$), all $1736$ extreme rays of $\POLY_6 = \MET_6 \cap \{90\text{ conjugates of }I_{K_{3,3}-e}\ge 0\}$ ($12$ orbits), and a Zhang--Yeung non-Shannon separation on Orbit~9 ($\kappa_{\POLY+\mathrm{ZY}} = 31/30$). Second, via the Segre quadric $Q^+(3,\F_q) \subset \F_q^{2\times 2}$, we prove a sharp bipartite dichotomy: $K_{m,m} \in \SUB_{2m}$ for every $m \ge 1$, whereas $K_{m,m}-e \notin \POLY_{2m}$ for every $m \ge 3$ ($\kappa_{\POLY_{2m}} \ge 9/8$). Across all $853$ connected $7$-vertex graphs, we isolate a transversal separation at $\mathrm{Rem}\ \#4$ (\texttt{G800}): it violates $\POLY_7$ ($\kappa_{\POLY_7}=17/16$) and $\CB_7$ ($\kappa_{\CB_7}=\kappa_{\CB_7^+}=13/12$, via an elementary $5$-cycle inequality $F_4 \ge 0$), yet embeds isometrically in $\Mqp_7$. Third, we discover two minimal universal quantum obstructions among the $853$ graphs—$\mathrm{QFail1}$ (\texttt{G708}, $\kappa_{\Q_7}=21/20$) and $\mathrm{QFail2}$ (\texttt{G873}, $\kappa_{\Q_7}=41/40$)—forbidding isometric quantum realization in any Hilbert space of any dimension whenever present as an induced submetric. Finally, for the matching-deleted bipartite graphs $K_{m,m}-M$ ($n=2m$), exact $\Z_2\times S_m$ certification for $m=3,\dots,18$ reveals an odd/even parity staircase: $\kappa_{\Q_{2m}}$ matches $\kappa_{\POLY_{2m}}$ at every even $m$ yet drops strictly below at every odd $m \ge 5$, while $\kappa_{\POLY_{2m}}$ follows the exact factorial step series $1 + \sum_{k=3}^{\lfloor (m+1)/2 \rfloor} \frac{1}{2(k-1)!(k-1)(k-2)} \to \frac{5-e}{2}$.
+proved by enumerating all $296$ extreme rays of $\MET_6$ ($8$ $S_6$-orbits, all realized in $\CB_6^+$), all $1736$ extreme rays of $\POLY_6 = \MET_6 \cap \{90\text{ conjugates of }I_{K_{3,3}-e}\ge 0\}$ ($12$ orbits), and a Zhang--Yeung non-Shannon separation on Orbit~9 ($\kappa_{\POLYZ} = 31/30$). Second, via the Segre quadric $Q^+(3,\F_q) \subset \F_q^{2\times 2}$, we prove a sharp bipartite dichotomy: $K_{m,m} \in \SUB_{2m}$ for every $m \ge 1$, whereas $K_{m,m}-e \notin \POLY_{2m}$ for every $m \ge 3$ ($\kappa_{\POLY_{2m}} \ge 9/8$). Across all $853$ connected $7$-vertex graphs, we isolate a transversal separation at $\mathrm{Rem}\ \#4$ (\texttt{G800}): it violates $\POLY_7$ ($\kappa_{\POLY_7}=17/16$) and $\CB_7$ ($\kappa_{\CB_7}=\kappa_{\CB_7^+}=13/12$, via an elementary $5$-cycle inequality $F_4 \ge 0$), yet embeds isometrically in $\Mqp_7$. Third, we discover two minimal universal quantum obstructions among the $853$ graphs—$\mathrm{QFail1}$ (\texttt{G708}, $\kappa_{\Q_7}=21/20$) and $\mathrm{QFail2}$ (\texttt{G873}, $\kappa_{\Q_7}=41/40$)—forbidding isometric quantum realization in any Hilbert space of any dimension whenever present as an induced submetric. Finally, for the matching-deleted bipartite graphs $K_{m,m}-M$ ($n=2m$), exact $\Z_2\times S_m$ certification for $m=3,\dots,18$ reveals an odd/even parity staircase: $\kappa_{\Q_{2m}}$ matches $\kappa_{\POLY_{2m}}$ at every even $m$ yet drops strictly below at every odd $m \ge 5$, while for $m \le 18$, $\kappa_{\POLY_{2m}}$ matches the partial sums $1 + \sum_{k=3}^{\lfloor (m+1)/2 \rfloor} \frac{1}{2(k-1)!(k-1)(k-2)}$ of a factorial step series converging to $\frac{5-e}{2}$ (conjectured for all $m$).
 \end{abstract}
 
 %======================================================================
@@ -82,11 +83,11 @@ When random variables are replaced by subsystems $A_0, \dots, A_{n-1}$ of an $n$
 gives $d_Q$ a direct operational meaning: by the quantum state-merging protocol of Horodecki, Oppenheim, and Winter~\cite{how2005}, $S(A_i|A_j)$ is the asymptotic entanglement rate required to merge $A_i$ into $A_j$, so $d_Q(A_i, A_j)$ is the \emph{bidirectional quantum state-merging cost} between parties $i$ and $j$. Because entanglement makes $S(A_i|A_j)$ negative on a Bell pair $\ket{\Phi^+}_{ij}$ (where $S(i)=S(j)=1$ and $S(ij)=0$, giving $d_Q(i,j) = -2$), $d_Q$ need not even be nonnegative on general states. Remarkably, even if we enforce pairwise nonnegativity $S(A_i|A_j) \ge 0$ everywhere—eliminating obvious negative distances—entanglement still breaks the triangle inequality.
 
 \begin{example}[Nonnegative pairwise conditional entropies do not imply a metric]\label{ex:cb4plus}
-Consider the $4$-party state formed by convexly flagging (or tensor-averaging over $4$ copies) equal weights of two classical bits and two Bell pairs:
+Consider the $4$-party entropy vector given by the tensor average of two classical bits and two Bell pairs:
 \begin{equation}\label{eq:cb4plus}
-  \rho_{\CB_4^+} := \tfrac{1}{4}\mathrm{cut}(\{0\}) + \tfrac{1}{4}\mathrm{cut}(\{2,3\}) + \tfrac{1}{4}\ket{\Phi^+}_{01} + \tfrac{1}{4}\ket{\Phi^+}_{12},
+  S_{\CB_4^+} := \tfrac{1}{4}\mathrm{cut}(\{0\}) + \tfrac{1}{4}\mathrm{cut}(\{2,3\}) + \tfrac{1}{4}\ket{\Phi^+}_{01} + \tfrac{1}{4}\ket{\Phi^+}_{12},
 \end{equation}
-where $\mathrm{cut}(T)$ distributes a single shared uniformly random classical bit to $T \subsetneq [n]$ and $\ket{0}$ to $[n]\setminus T$ (so $S_{\mathrm{cut}(T)}(X) = \mathbf{1}[X \cap T \ne \emptyset]$), and $\ket{\Phi^+}_{ab}$ contributes $S_{\Phi^+_{ab}}(X) = \mathbf{1}[|X \cap \{a,b\}| = 1]$. Note that classical flags $k \in \{0,1,2,3\}$ held identically by all $n$ parties shift every nonempty subset entropy $S(X)$ by $+H(p)$, which cancels identically in both $S(i|j) = S(ij)-S(j)$ and $d_Q(i,j)$; equivalently, the $4$-fold tensor product scaled by $1/4$ achieves the exact entropy vector without flags. For~\eqref{eq:cb4plus}, direct calculation yields $4S(\{0\})=4S(\{1\})=4S(\{2\})=2$, $4S(\{3\})=1$, and pairwise joint entropies
+where $\mathrm{cut}(T)$ distributes a single shared uniformly random classical bit to $T \subsetneq [n]$ and $\ket{0}$ to $[n]\setminus T$ (so $S_{\mathrm{cut}(T)}(X) = \mathbf{1}[X \cap T \ne \emptyset]$), and $\ket{\Phi^+}_{ab}$ contributes $S_{\Phi^+_{ab}}(X) = \mathbf{1}[|X \cap \{a,b\}| = 1]$. Explicitly, the $4$-resource tensor-product state scaled by $1/4$ achieves~\eqref{eq:cb4plus} directly as a quantum von Neumann entropy vector; alternatively, a uniformly flagged convex mixture of the four states shifts every nonempty subset entropy $S(X)$ by $+H(p) = +2$, which cancels identically in both $S(i|j) = S(ij)-S(j)$ and $d_Q(i,j)$. For~\eqref{eq:cb4plus}, direct calculation yields $4S(\{0\})=4S(\{1\})=4S(\{2\})=2$, $4S(\{3\})=1$, and pairwise joint entropies
 \[
 \begin{aligned}
   4S(\{0,1\}) &= 2, & 4S(\{1,2\}) &= 2, & 4S(\{0,2\}) &= 4,\\
@@ -108,7 +109,7 @@ Let $\MET_n \subset \R^{\binom{n}{2}}$ be the closed polyhedral cone of semimetr
   \item \emph{Classical and polymatroid cones:}
     $\CUT_n \subseteq \SUB_n \subseteq \VI_n \subseteq \POLY_n \subseteq \MET_n$, where:
     \begin{itemize}[leftmargin=1.4em]
-      \item $\CUT_n$ is the conic hull of the $2^{n-1}-1$ cut semimetrics $\delta_T(i,j) := \mathbf{1}[|T\cap\{i,j\}|=1]$ ($\emptyset \ne T \subsetneq [n]$);
+      \item $\CUT_n$ is the conic hull of the $2^{n-1}-1$ cut semimetrics $\delta_T(i,j) := \mathbf{1}[|T\cap\{i,j\}|=1]$ ($\emptyset \ne T \subsetneq [n]$), with Deza--Laurent~\cite{dezalaurent1997} providing the polyhedral foundations of $\CUT_n$ and $\MET_n$;
       \item $\SUB_n$ is the closed conic hull of $\Pi_n(S)$ arising from linear subspace rank functions $S(X) = \dim_{\F_q}(\sum_{i\in X} V_i)$ over finite fields $\F_q$;
       \item $\VI_n := \Pi_n(\overline{\Gamma_n^*})$ is the closure of all classical Shannon variation-of-information metrics;
       \item $\POLY_n := \Pi_n(\Gamma_n)$, where $\Gamma_n \subset \R^{2^n-1}$ is the Shannon polymatroid cone defined by monotonicity ($h([n]) \ge h([n]\setminus\{i\})$) and elemental submodularity ($h(iK)+h(jK) \ge h(ijK)+h(K)$).
@@ -118,13 +119,14 @@ Let $\MET_n \subset \R^{\binom{n}{2}}$ be the closed polyhedral cone of semimetr
     \begin{itemize}[leftmargin=1.4em]
       \item $\CB_n := \mathrm{cone}\{\mathrm{cut}(T) : \emptyset \ne T \subsetneq [n]\} + \mathrm{cone}\{\ket{\Phi^+}_{ij} : 0 \le i < j < n\}$ in entropy space, $\CB_n^+ := \{S \in \CB_n : S(i|j) \ge 0\ \forall i \ne j\}$, $\Mcb_n := \Pi_n(\CB_n) \cap \MET_n$, and $\Mcbp_n := \Pi_n(\CB_n^+) \cap \MET_n$;
       \item $\Mq_n := \Pi_n(\overline{\Sigma_n^*}) \cap \MET_n$ is the closure of all quantum $d_Q$ semimetrics, and $\Mqp_n := \Pi_n(\overline{\Sigma_n^*} \cap \{S(i|j) \ge 0\ \forall i\ne j\}) \cap \MET_n$;
-      \item $\Q_n := \Pi_n(\QCONE_n) \cap \MET_n$, where $\QCONE_n$ is Pippenger's basic quantum entropy cone~\cite{pippenger2003} cut out by strong subadditivity (SSA) and weak monotonicity (WM).
+      \item $\Q_n := \Pi_n(\QCONE_n) \cap \MET_n$, where $\QCONE_n$ is Pippenger's basic quantum entropy cone~\cite{pippenger2003} cut out by Lieb--Ruskai strong subadditivity (SSA)~\cite{liebruskai1973} and weak monotonicity (WM).
     \end{itemize}
 \end{enumerate}
 For any cone $\mathcal{C} \subseteq \MET_n$ and nonzero $d \in \MET_n$, the \emph{optimal multiplicative metric distortion} of $d$ into $\mathcal{C}$ is
 \[
   \kappa_{\mathcal{C}}(d) := \inf\bigl\{\kappa \ge 1 : \exists\, d' \in \mathcal{C}\ \text{such that}\ d_{ij} \le d'_{ij} \le \kappa\, d_{ij}\ \forall\, i<j\bigr\}.
 \]
+For entropy cones $\mathcal{E} \in \{\CB_n, \CB_n^+\}$, we likewise write $\kappa_{\mathcal{E}}(d) := \kappa_{\Pi_n(\mathcal{E})}(d)$ for distortion into the unrestricted projection $\Pi_n(\mathcal{E})$; on all $853$ connected $7$-vertex graphs, direct LP verification shows $\kappa_{\CB_7}(G) = \kappa_{\Mcb_7}(G)$ identically (and $\kappa_{\CB_7^+}(\mathrm{Rem}\ \#4) = \kappa_{\Mcbp_7}(\mathrm{Rem}\ \#4) = 13/12$).
 \end{definition}
 
 Throughout this paper we adhere to a maximal-strength asymmetry: every \emph{achievability} or realization theorem is proved inside the strongest pairwise-nonnegative cones ($\Mcbp_n$ or $\Mqp_n$), whereas every \emph{impossibility} or distortion lower bound is proved against the weakest outer cones ($\POLY_n$, $\Mcb_n$, or $\Q_n$). Notice also that every cut and every Bell pair satisfies SSA and WM, so $\Mcbp_n \subseteq \Mcb_n \subseteq \Q_n$; similarly, $\CUT_n \subseteq \Mcbp_n$ and $\POLY_n \subseteq \Q_n$ because monotonicity plus submodularity implies both SSA and WM.
@@ -143,7 +145,7 @@ Introduce a purifying system $E$ and extend $S$ on $[n]$ to $S^*$ on $[n]\cup\{E
 \[
   S^*(BA) + S^*(A(D\cup\{E\})) - S^*(BA(D\cup\{E\})) - S^*(A) = S(AB) + S(BC) - S(C) - S(A).
 \]
-Telescoping general SSA on $[n]\cup\{E\}$ into elemental SSA inequalities on $[n]\cup\{E\}$ and substituting $S^*(X\cup\{E\}) = S([n]\setminus X)$ sends every instance with $E \notin \{x,y\}\cup K$ or $E \in K$ to~\eqref{eq:elem-ssa}, and every instance with $E \in \{x,y\}$ to~\eqref{eq:elem-wm}. Nonnegativity $S(X) \ge 0$ and subadditivity $S(A)+S(B) \ge S(AB)$ follow automatically (take $K=\emptyset$ in~\eqref{eq:elem-ssa} and sum~\eqref{eq:elem-wm} over $i$ and complements).
+Telescoping general SSA on $[n]\cup\{E\}$ into elemental SSA inequalities on $[n]\cup\{E\}$ and substituting $S^*(X\cup\{E\}) = S([n]\setminus X)$ sends every instance with $E \notin \{x,y\}\cup K$ or $E \in K$ to~\eqref{eq:elem-ssa}, and every instance with $E \in \{x,y\}$ to~\eqref{eq:elem-wm}. General subadditivity $S(A)+S(B) \ge S(AB)$ ($A \cap B = \emptyset$) follows by telescoping~\eqref{eq:elem-ssa} over $i \in A, j \in B$; applying subadditivity to the purified extension $S^*(X) + S^*(([n]\cup\{E\})\setminus X) \ge S^*([n]\cup\{E\}) = 0$ then gives $2S(X) \ge 0$, so nonnegativity uses both~\eqref{eq:elem-ssa} and~\eqref{eq:elem-wm}.
 \end{proof}
 
 %======================================================================
@@ -155,22 +157,22 @@ Classical and quantum entropic metrics are indistinguishable for $n \le 4$, dive
 \begin{theorem}[Exact $n \le 6$ Phase Hierarchy]\label{thm:n6}
 The entropic metric cones satisfy:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-  \item For $n \le 4$, all classical and quantum cones collapse to $\MET_n$: $\MET_3$ has $3$ extreme rays ($1$ orbit) and $\MET_4$ has $7$ extreme rays ($2$ orbits), all cut metrics.
-  \item For $n = 5$, $\CUT_5 \subsetneq \SUB_5 = \VI_5 = \POLY_5 = \Mcbp_5 = \Mqp_5 = \MET_5$. Specifically, $\MET_5$ has $25$ extreme rays in $3$ $S_5$-orbits: $15$ cuts (sizes $5+10$) and $10$ copies of the bipartite metric $K_{2,3}$, which is realized in $\SUB_5$ over $\F_2^2$.
+  \item For $n \le 4$, all classical and quantum cones collapse to $\MET_n$: $\MET_3$ has $3$ extreme rays ($1$ orbit) and $\MET_4$ has $7$ extreme rays ($2$ orbits), all cut metrics~\cite{dezalaurent1997}.
+  \item For $n = 5$, $\CUT_5 \subsetneq \SUB_5 = \VI_5 = \POLY_5 = \Mcbp_5 = \Mqp_5 = \MET_5$. Specifically, $\MET_5$ has $25$ extreme rays in $3$ $S_5$-orbits~\cite{dezalaurent1997}: $15$ cuts (sizes $5+10$) and $10$ copies of the bipartite metric $K_{2,3}$, which is realized in $\SUB_5$ over $\F_2^2$.
   \item For $n = 6$, we have the strict phase hierarchy
   \begin{equation}\label{eq:n6-chain}
     \CUT_6 \subsetneq \SUB_6 \subseteq \VI_6 \subsetneq \POLY_6 \subsetneq \Mcbp_6 = \Mqp_6 = \MET_6.
   \end{equation}
   More precisely:
   \begin{enumerate}[label=(\roman*),leftmargin=1.6em]
-    \item $\MET_6$ has exactly $296$ extreme rays forming $8$ $S_6$-orbits of sizes $(6, 15, 10, 60, 90, 15, 10, 90)$. Orbits $1$--$7$ lie in $\SUB_6$, Orbit~$8$ is $K_{3,3}-e$, and all $8$ orbits ($296$ rays) lie in $\CB_6^+$, proving $\Mcbp_6 = \Mqp_6 = \MET_6$.
-    \item On $\POLY_6$, $K_{3,3}-e$ satisfies the facet inequality
+    \item $\MET_6$ has exactly $296$ extreme rays forming $8$ $S_6$-orbits of sizes $(6,\allowbreak 15,\allowbreak 10,\allowbreak 60,\allowbreak 90,\allowbreak 15,\allowbreak 10,\allowbreak 90)$~\cite{dezalaurent1997}. Orbits $1$--$7$ lie in $\SUB_6$, Orbit~$8$ is $K_{3,3}-e$, and all $8$ orbits ($296$ rays) lie in $\CB_6^+$, proving $\Mcbp_6 = \Mqp_6 = \MET_6$.
+    \item On $\POLY_6$, $K_{3,3}-e$ (with bipartition $A=\{0,1,2\}, B=\{3,4,5\}$ and missing edge $(2,5)$) satisfies the facet inequality
       \[
         I_{K_{3,3}-e}(d) := 2\sum_{e\in E(K_{3,3}-e)} d(e) - \sum_{p\in \binom{A}{2}\cup\binom{B}{2}} d(p) - 2\,d(2,5) \ge 0,
       \]
       certified by an exact integer $10$-orbit $D_4$-symmetrized Shannon Farkas identity, with exact optimal distortion $\kappa_{\POLY_6}(K_{3,3}-e) = 9/8$.
     \item Intersecting $\MET_6$ with the $90$ $S_6$-conjugates of $I_{K_{3,3}-e}(d)\ge 0$ yields a pointed cone with exactly $1736$ extreme rays in $12$ $S_6$-orbits of sizes $(6,15,10,60,90,15,10,90,360,360,360,360)$. Every one of the $12$ orbits admits an exact rational polymatroid in $\Gamma_6$, proving $\POLY_6 = \MET_6 \cap \{90\text{ conjugates of } I_{K_{3,3}-e}\ge 0\}$.
-    \item Orbit~$9$ (size $360$) separates $\VI_6$ from $\POLY_6$ via the Zhang--Yeung non-Shannon inequality~\cite{zhangyeung1998}, with exact distortion $\kappa_{\POLY_6+\mathrm{ZY}}(\text{Orbit }9) = 31/30$, while Orbits $1$--$8$ and $10$--$12$ satisfy all $1680$ $S_6$-permuted Zhang--Yeung inequalities. Moreover, Orbit~$9$ admits an explicit $6$-atom realization in $\CB_6^+$.
+    \item Let $\POLYZ := \Pi_6(\Gamma_6 \cap \mathrm{ZY}_6)$ denote the projection of $\Gamma_6$ intersected with all $1680$ $S_6$-permuted Zhang--Yeung non-Shannon inequalities~\cite{zhangyeung1998}. Orbit~$9$ (size $360$) separates $\VI_6$ from $\POLY_6$ with exact distortion $\kappa_{\POLYZ}(\text{Orbit }9) = 31/30$, while Orbits $1$--$8$ and $10$--$12$ satisfy all $1680$ Zhang--Yeung inequalities ($\kappa_{\POLYZ}=1$). Moreover, Orbit~$9$ admits an explicit $6$-atom realization in $\CB_6^+$.
     \item Among all $112$ connected $6$-vertex graphs, $110$ embed isometrically into $\POLY_6$, and exactly $2$ fail $\POLY_6$: $K_{3,3}-e$ (\texttt{G154}, $\kappa_{\POLY_6}=9/8$) and \texttt{G168} ($\kappa_{\POLY_6}=17/16$); both embed isometrically into $\Mcbp_6$.
   \end{enumerate}
 \end{enumerate}
@@ -179,7 +181,7 @@ The entropic metric cones satisfy:
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig1_cone_hierarchy_and_extremals.pdf}
-  \caption{The entropic metric cone phase hierarchy at $n=6$ and $n=7$ (panel a) and the four canonical extremal witness graphs (panel b) separating $\POLY_6$ from $\Mcbp_6$, $\POLY_7 \cup \Mcb_7$ from $\Mqp_7$, and $\Mqp_7$ from the outer quantum cone $\Q_7$.}
+  \caption{The entropic metric cone phase hierarchy at $n=6$ and $n=7$ (panel a) and the four canonical extremal witness graphs (panel b) separating $\POLY_6$ from $\Mcbp_6$, establishing $\mathrm{Rem}\ \#4 \in \Mqp_7 \setminus (\POLY_7 \cup \Mcb_7)$ inside $\Q_7$, and separating $\mathrm{QFail1},\mathrm{QFail2}$ from the outer quantum cone $\Q_7$.}
   \label{fig:hierarchy}
 \end{figure}
 
@@ -190,22 +192,22 @@ We establish each stage via exact rational polyhedral geometry and explicit alge
 
 \medskip\noindent\textbf{Stage $n=6$: $\MET_6$ extreme rays and $\SUB_6 \cup \Mcbp_6$.} Exact GMP Double Description of $\MET_6$ yields $296$ primitive integer extreme rays partitioned into $8$ $S_6$-orbits (Table~\ref{tab:met6-orbits}). Orbits $1$--$3$ are the $31$ classical cut metrics. Orbits $4$ and $5$ collapse one vertex pair ($d_{01}=0$) onto the $K_{2,3}$ realization over $\F_2^2$. Orbit~$6$ is $K_{2,4}$, realized over $\F_3^2$ by assigning party~$0$ to $\{0\}$, party~$5$ to $\F_3^2$, and parties $1,2,3,4$ to the four lines of $\mathbb{P}^1(\F_3)$ ($\langle(1,0)\rangle, \langle(0,1)\rangle, \langle(1,1)\rangle, \langle(1,2)\rangle$). Orbit~$7$ is $K_{3,3}$, realized over $\F_2^4$ by the Segre quadric $Q^+(3,\F_2)$ (proved in general in Section~\ref{sec:segre}). Hence Orbits $1$--$7$ all lie in $\SUB_6$.
 
-Remarkably, solving the exact rational cone-membership linear program over the $62$ classical cuts and $15$ Bell pairs subject to $S(i|j) \ge 0$ ($30$ constraints) succeeds with $\kappa=1$ on all $8$ orbits—including Orbit~$8$ ($K_{3,3}-e$), which is realized cleanly in $\CB_6^+$ by
+Remarkably, solving the exact rational cone-membership linear program over the $62$ classical cuts and $15$ Bell pairs subject to $S(i|j) \ge 0$ ($30$ constraints) succeeds with $\kappa=1$ on all $8$ orbits—including Orbit~$8$ ($K_{3,3}-e$), which with bipartition $A=\{0,1,2\}, B=\{3,4,5\}$ and missing edge $(2,5)$ is realized cleanly in $\CB_6^+$ by
 \begin{align*}
-  &\tfrac{1}{2}\mathrm{cut}(\{3\}) + \tfrac{1}{2}\mathrm{cut}(\{0,1,4\}) + \tfrac{1}{2}\mathrm{cut}(\{1,3,4\}) + \tfrac{1}{2}\mathrm{cut}(\{1,2,3,4,5\}) \\
-  &\qquad + \tfrac{1}{4}\bigl(\ket{\Phi^+}_{01} + \ket{\Phi^+}_{05} + \ket{\Phi^+}_{12} + \ket{\Phi^+}_{23} + \ket{\Phi^+}_{34} + \ket{\Phi^+}_{45}\bigr).
+  &\tfrac{1}{2}\mathrm{cut}(\{2\}) + \tfrac{1}{2}\mathrm{cut}(\{0,1,2,3,4\}) + \mathrm{cut}(\{0,3,5\}) \\
+  &\qquad + \tfrac{1}{2}\bigl(\ket{\Phi^+}_{13} + \ket{\Phi^+}_{15} + \ket{\Phi^+}_{23}\bigr).
 \end{align*}
 Since $\CB_6^+$ is $S_6$-invariant and convex, all $296$ extreme rays of $\MET_6$ lie in $\Mcbp_6$, establishing $\Mcbp_6 = \Mqp_6 = \MET_6$.
 
 \begin{table}[t]
 \centering
-\caption{Complete $S_6$-orbit classification of the $296$ extreme rays of $\MET_6$ and the $4$ additional new orbits of $\POLY_6 = \MET_6 \cap \{90\text{ conjugates of }I_{K_{3,3}-e}\ge 0\}$ ($1736$ total rays).}
+\caption{Complete $S_6$-orbit classification of the $296$ extreme rays of $\MET_6$ and the $4$ additional new orbits of $\POLY_6 = \MET_6 \cap \{90\text{ conjugates of }I_{K_{3,3}-e}\ge 0\}$ ($1736$ total rays). Row~8's canonical representative has bipartition $\{0,4,5\}\sqcup\{1,2,3\}$ with missing edge $(3,5)$.}
 \label{tab:met6-orbits}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}rrlcccc@{}}
 \toprule
-Orbit & Size & Representative $d$ (pairs $01,02,\dots,45$) & Geometric Type & $\in\SUB_6$? & $\kappa_{\POLY_6}$ & $\kappa_{\POLY+\mathrm{ZY}}$ \\
+Orbit & Size & Representative $d$ (pairs $01,02,\dots,45$) & Geometric Type & $\in\SUB_6$? & $\kappa_{\POLY_6}$ & $\kappa_{\POLYZ}$ \\
 \midrule
 1 & 6 & $(0,0,0,0,1,0,0,0,1,0,0,1,0,1,1)$ & Cut $(1{+}5)$ & Yes ($\F_2$) & $1$ & $1$ \\
 2 & 15 & $(0,0,0,1,1,0,0,1,1,0,1,1,1,1,0)$ & Cut $(2{+}4)$ & Yes ($\F_2$) & $1$ & $1$ \\
@@ -225,7 +227,7 @@ Orbit & Size & Representative $d$ (pairs $01,02,\dots,45$) & Geometric Type & $\
 \end{tabular}
 \end{table}
 
-\medskip\noindent\textbf{The $D_4$-symmetrized Farkas certificate for $I_{K_{3,3}-e} \ge 0$.} Label $K_{3,3}-e$ with parts $A=\{0,1,2\}$, $B=\{3,4,5\}$, and missing edge $(2,5)$. Its automorphism group $\mathrm{Aut}(K_{3,3}-e) \cong D_4$ of order $8$ is generated by $(0\,1)$, $(3\,4)$, and the bipartition swap $(0\,3)(1\,4)(2\,5)$. Partitioning the $246$ elemental Shannon inequalities of $\Gamma_6$ into $D_4$-orbits yields $54$ orbits; Table~\ref{tab:d4-k33e} exhibits an exact positive integer combination of $10$ $D_4$-orbits whose summed left-hand side equals $\Pi_6^T c_{K_{3,3}-e}$ identically on all $63$ nonempty subsets of $[6]$, where $c_{K_{3,3}-e}$ assigns $+2$ to each of the $8$ edges, $-1$ to each of the $6$ same-side pairs, and $-2$ to $(2,5)$. Thus $I_{K_{3,3}-e}(d) \ge 0$ holds on all of $\POLY_6$. On $d_{K_{3,3}-e}$, the positive terms sum to $2 \cdot 8 = 16$ while the negative terms sum to $6 \cdot 2 + 2 \cdot 3 = 18$, forcing $\kappa_{\POLY_6}(K_{3,3}-e) \ge 18/16 = 9/8$; truncating $d(2,5)$ from $3$ to $2$ yields Orbit~$8$ of $\POLY_6$ below, proving $\kappa_{\POLY_6}(K_{3,3}-e) = 9/8$ (also kernel-certified in Lean~4, Theorem~\texttt{k33e\_\allowbreak poly6\_\allowbreak distortion\_\allowbreak ge\_9\_8}).
+\medskip\noindent\textbf{The $D_4$-symmetrized Farkas certificate for $I_{K_{3,3}-e} \ge 0$.} Relabeling Row~8 to $A=\{0,1,2\}$, $B=\{3,4,5\}$, and missing edge $(2,5)$, the automorphism group $\mathrm{Aut}(K_{3,3}-e) \cong D_4$ of order $8$ is generated by $(0\,1)$, $(3\,4)$, and the bipartition swap $(0\,3)(1\,4)(2\,5)$. Partitioning the $246$ elemental Shannon inequalities of $\Gamma_6$ into $D_4$-orbits yields $54$ orbits; Table~\ref{tab:d4-k33e} exhibits an exact positive integer combination of $10$ $D_4$-orbits whose summed left-hand side equals $\Pi_6^T c_{K_{3,3}-e}$ identically on all $63$ nonempty subsets of $[6]$, where $c_{K_{3,3}-e}$ assigns $+2$ to each of the $8$ edges, $-1$ to each of the $6$ same-side pairs, and $-2$ to $(2,5)$. Thus $I_{K_{3,3}-e}(d) \ge 0$ holds on all of $\POLY_6$. On $d_{K_{3,3}-e}$, the positive terms sum to $2 \cdot 8 = 16$ while the negative terms sum to $6 \cdot 2 + 2 \cdot 3 = 18$, forcing $\kappa_{\POLY_6}(K_{3,3}-e) \ge 18/16 = 9/8$; truncating $d(2,5)$ from $3$ to $2$ yields Orbit~$8$ of $\POLY_6$ below, proving $\kappa_{\POLY_6}(K_{3,3}-e) = 9/8$ (also kernel-certified in Lean~4, Theorem~\texttt{k33e\_\allowbreak poly6\_\allowbreak distortion\_\allowbreak ge\_9\_8}).
 
 \begin{table}[t]
 \centering
@@ -252,7 +254,7 @@ Testing all $12$ orbit representatives against the $1680$ $S_6$-permuted Zhang--
 \[
   2I(C:D) \le I(A:B) + I(A:CD) + 3I(C:D|A) + I(C:D|B),
 \]
-over all disjoint nonempty $A,B,C,D \subset [6]$, Orbits $1$--$8$ and $10$--$12$ achieve $\kappa=1$, whereas \textbf{Orbit~$9$} fails with exact distortion $\kappa_{\POLY_6+\mathrm{ZY}}(\text{Orbit }9) = 31/30$: dual weights $1/60$ on the two Zhang--Yeung instances $(A,B,C,D) = (\{2\},\{5\},\{1\},\{4\})$ and $(\{5\},\{2\},\{1\},\{4\})$ combined with $32$ elemental Shannon terms satisfy $\alpha \cdot d_{\mathrm{Orb9}} = 31/30$ and $\beta \cdot d_{\mathrm{Orb9}} = 1$ (clearing denominators yields an integer inequality $c_9 \cdot d \ge 0$ evaluating to $-4$ on Orbit~$9$). Since $\VI_6 \subseteq \POLY_6 + \mathrm{ZY}$, this strictly separates $\VI_6 \subsetneq \POLY_6$. Meanwhile, Orbit~$9$ lies in $\CB_6^+$ via the explicit $6$-atom state
+over all disjoint nonempty $A,B,C,D \subset [6]$, Orbits $1$--$8$ and $10$--$12$ achieve $\kappa=1$, whereas \textbf{Orbit~$9$} fails with exact distortion $\kappa_{\POLYZ}(\text{Orbit }9) = 31/30$: dual weights $1/60$ on the two Zhang--Yeung instances $(A,B,C,D) = (\{2\},\{5\},\{1\},\{4\})$ and $(\{5\},\{2\},\{1\},\{4\})$ combined with $32$ elemental Shannon terms satisfy $\alpha \cdot d_{\mathrm{Orb9}} = 31/30$ and $\beta \cdot d_{\mathrm{Orb9}} = 1$ (clearing denominators yields an integer inequality $c_9 \cdot d \ge 0$ evaluating to $-4$ on Orbit~$9$). Since $\VI_6 \subseteq \POLYZ$, this strictly separates $\VI_6 \subsetneq \POLY_6$. Meanwhile, Orbit~$9$ lies in $\CB_6^+$ via the explicit $6$-atom entropy vector in $\CB_6^+$
 \[
   2\,\mathrm{cut}(\{0,1,2\}) + \tfrac{1}{2}\mathrm{cut}(\{5\}) + \tfrac{1}{2}\mathrm{cut}(\{0,1,3,4,5\}) + \tfrac{1}{2}\ket{\Phi^+}_{14} + \tfrac{1}{2}\ket{\Phi^+}_{15} + \tfrac{1}{2}\ket{\Phi^+}_{24}.
 \]
@@ -268,7 +270,7 @@ At $n=7$, the inclusion $\POLY_6 \subsetneq \Mcbp_6$ shatters into genuine trans
 \begin{theorem}[Hyperbolic-Quadric Dichotomy and $n=7$ Separation]\label{thm:n7}
 \leavevmode
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-  \item \textbf{Segre Quadric Dichotomy:} For every prime power $q$ and every $1 \le m \le q+1$, the two opposite reguli of the hyperbolic quadric $Q^+(3, \F_q) \subset \F_q^{2\times 2}$ realize the complete bipartite metric $K_{m,m} \in \SUB_{2m} \subseteq \VI_{2m}$. By contrast, for every $m \ge 3$, deleting a single edge breaks polymatroid realizability: $K_{m,m}-e \notin \POLY_{2m}$, with $\kappa_{\POLY_{2m}}(K_{m,m}-e) \ge 9/8$.
+  \item \textbf{Segre Quadric Dichotomy:} For every prime power $q$ and every $1 \le m \le q+1$, the two opposite reguli of the hyperbolic quadric $Q^+(3, \F_q) \subset \F_q^{2\times 2}$ realize the complete bipartite metric $K_{m,m} \in \SUB_{2m} \subseteq \VI_{2m}$; because arbitrarily large prime powers $q$ exist, $K_{m,m} \in \SUB_{2m}$ holds for every $m \ge 1$. By contrast, for every $m \ge 3$, deleting a single edge breaks polymatroid realizability: $K_{m,m}-e \notin \POLY_{2m}$, with $\kappa_{\POLY_{2m}}(K_{m,m}-e) \ge 9/8$.
   \item \textbf{Exhaustive $n=7$ Graph Partition:} Across all $853$ connected $7$-vertex graphs, $38$ fail $\POLY_7$, $128$ fail $\CB_7$, $16$ fail both $\POLY_7$ and $\CB_7$, and exactly $2$ ($\mathrm{QFail1} = \texttt{G708}$, $\mathrm{QFail2} = \texttt{G873}$) fail $\Q_7$, leaving $703$ in $\POLY_7 \cap \Mcb_7$, $112$ in $\POLY_7 \setminus \Mcb_7$, $22$ in $\Mcb_7 \setminus \POLY_7$, and $14$ in $\Q_7 \setminus (\POLY_7 \cup \Mcb_7)$.
   \item \textbf{Bipartite-vs-Subspace Separation at $\mathrm{Rem}\ \#4$:} The $7$-vertex graph $\mathrm{Rem}\ \#4$ (\texttt{G800}, index $4$ of the $14$ remaining graphs, edge set $\{(0,5),\allowbreak (0,6),\allowbreak (1,5),\allowbreak (1,6),\allowbreak (2,3),\allowbreak (2,5),\allowbreak (2,6),\allowbreak (3,4),\allowbreak (4,5),\allowbreak (4,6),\allowbreak (5,6)\}$) satisfies:
   \begin{enumerate}[label=(\roman*),leftmargin=1.6em]
@@ -280,7 +282,7 @@ At $n=7$, the inclusion $\POLY_6 \subsetneq \Mcbp_6$ shatters into genuine trans
       where $C_5 = \{(0,3),(3,1),(1,2),(2,4),(4,0)\}$, satisfying $\min_{\text{cuts}} F_4 = 0$ over all $126$ cuts, $\min_{\text{Bell}} F_4 = 0$ over all $21$ Bell pairs, $F_4(d_{\mathrm{Rem}\#4}) = -1$, and exact distortions $\kappa_{\CB_7} = \kappa_{\CB_7^+} = 13/12$ on $\mathrm{Rem}\ \#4$;
     \item $\mathrm{Rem}\ \#4 \in \Mqp_7$ isometrically ($\kappa=1$), realized by an explicit binary-qubit state combining $|\Phi^+\rangle_{34}$, a private bit, an $\F_2^2$ atom, and an $\F_2^4$-spread $K_{2,4}$ subspace atom with $\min_{i\ne j} S(i|j) = 0 \ge 0$.
   \end{enumerate}
-  Consequently, $\POLY_7$ and $\Mcb_7$ are incomparable, and $\POLY_7 \cup \Mcb_7 \subsetneq \Mqp_7$.
+  Consequently, $\POLY_7$ and $\Mcb_7$ (as well as $\Mcbp_7$) are incomparable, and $\Mqp_7 \not\subseteq \POLY_7 \cup \Mcb_7$ (witnessed by $\mathrm{Rem}\ \#4 \in \Mqp_7 \setminus (\POLY_7 \cup \Mcb_7)$).
 \end{enumerate}
 \end{theorem}
 
@@ -400,7 +402,7 @@ Weight ($11y$) & Inequality Orbit & Signature & Weight ($11y$) & Inequality Orbi
 
 At $m=5$, Table~\ref{tab:m5-dual} gives the exact $15$-orbit integer Farkas certificate on the $33$-variable reduced system proving $11 d_{\mathrm{edge}} - 3 d_{\mathrm{same}} - 2 d_{\mathrm{match}} \ge 0$ on $\Q_{10}$ (kernel-certified in Lean~4, Theorem~\texttt{k55m\_\allowbreak q10\_\allowbreak distortion\_\allowbreak ge\_12\_11}). Distributing the orbit weights uniformly across the $20$ edges, $20$ same-side pairs, and $5$ matching pairs and clearing $20$ yields~\eqref{eq:m5-11-8-3}. Evaluating~\eqref{eq:m5-11-8-3} on $(1,2,3)$ gives $11\cdot 20\cdot 1 = 220$ versus $8\cdot 5\cdot 3 + 3\cdot 20\cdot 2 = 240$, proving $\kappa_{\Q_{10}} \ge 240/220 = 12/11$ (matched by an exact rational primal in Table~\ref{tab:staircase}). Solving the same symmetry-reduced system for $\POLY_{10}$ and $\CUT_{10}$ yields $\kappa_{\POLY_{10}} = 9/8$ and $\kappa_{\CUT_{10}} = 4/3$.
 
-\medskip\noindent\textbf{Part (3): The Parity Staircase and $(5-e)/2$ series.} Exact rational primal and dual solutions for $m=3,\dots,18$ appear in Table~\ref{tab:staircase} and Figure~\ref{fig:staircase}. Geometrically, the odd/even split reflects how Weak Monotonicity interacts with purification complementarity across the bipartition (Figure~\ref{fig:atlas-hump}b). Under $\POLY_{2m}$, monotonicity locks every subset entropy below the global cap $S([2m])=3$ (for example, $S_{\POLY}(0,k,0) = (0, \tfrac{3}{2}, \tfrac{5}{2}, \tfrac{23}{8}, 3, 3)$ at $m=5,6$). Under $\Q_{2m}$, the optimal pure-state solution obeys $S(X)=S(X^c)$ and $S([2m])=0$, permitting $S(X)$ to rise above $3$ at mid-size subsets before returning to $0$. When $m=2k$ is \emph{even}, $A$ and $B$ bisect symmetrically into halves of size $k$, enabling complementary WM constraints (such as $\mathrm{WM}(0,0,m/2)$ at $m=6$) to clamp the one-sided profile $S(0,j,0)$ onto the monotone polymatroid ceiling. When $m=2k-1$ is \emph{odd}, no equal integer bisection of $A$ exists, leaving a parity slack of $1$ party that allows a non-monotone entropy hump exceeding $3$ (e.g., $S_{\Q_{10}}(A) = 71/22 > 3$ at $m=5$), lowering $\kappa_{\Q_{2m}}$ strictly below $\kappa_{\POLY_{2m}}$.
+\medskip\noindent\textbf{Part (3): The Parity Staircase and $(5-e)/2$ series.} Exact rational primal and dual solutions for $m=3,\dots,18$ appear in Table~\ref{tab:staircase} and Figure~\ref{fig:staircase}. Geometrically, the odd/even split reflects how Weak Monotonicity interacts with purification complementarity across the bipartition (Figure~\ref{fig:atlas-hump}b). Under $\POLY_{2m}$, monotonicity locks every subset entropy below the global cap $S([2m])=3$ (for instance, the minimal-entropy primal satisfies $S_{\POLY}(0,k,0) = (0, \tfrac{3}{2}, \tfrac{5}{2}, \tfrac{23}{8}, 3, 3)$ at $m=5$ and $(0, \tfrac{3}{2}, \tfrac{5}{2}, \tfrac{23}{8}, 3, 3, 3)$ at $m=6$). Under $\Q_{2m}$, the optimal pure-state solution obeys $S(X)=S(X^c)$ and $S([2m])=0$, permitting $S(X)$ to rise above $3$ at mid-size subsets before returning to $0$. When $m=2k$ is \emph{even}, $A$ and $B$ bisect symmetrically into halves of size $k$, enabling complementary midpoint WM constraints (specifically $\mathrm{WM}(0,0,3)$ paired with $\mathrm{WM}(1,1,0)$ in the exact $m=6$ dual) to clamp the one-sided profile $S(0,j,0)$ onto the monotone polymatroid ceiling. When $m=2k-1$ is \emph{odd}, no equal integer bisection of $A$ exists, leaving a parity slack of $1$ party that allows a non-monotone entropy hump exceeding $3$ (e.g., $S_{\Q_{10}}(A) = 71/22 > 3$ at $m=5$), lowering $\kappa_{\Q_{2m}}$ strictly below $\kappa_{\POLY_{2m}}$.
 
 \begin{table}[t]
 \centering
@@ -434,7 +436,7 @@ $m$ & $n$ & $\kappa_{\CUT_{2m}}$ & $\kappa_{\POLY_{2m}}$ & $\kappa_{\Q_{2m}}$ & 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig2_kmm_parity_staircase.pdf}
-  \caption{(a) The $K_{m,m}-M$ distortion staircase ($m=5\dots 18$): $\kappa_{\POLY_{2m}}$ steps at odd $m$ and plateaus on $(2k{-}1, 2k)$, while $\kappa_{\Q_{2m}}$ locks onto $\kappa_{\POLY_{2m}}$ at every even $m$ and drops strictly below at every odd $m$, both converging toward $(5-e)/2$. Inset: macro gap against $\kappa_{\CUT_{2m}} \to 2$. (b) Factorial decay of the step increments and the odd-$m$ quantum parity gap on a logarithmic scale.}
+  \caption{(a) The $K_{m,m}-M$ distortion staircase ($m=5\dots 18$): $\kappa_{\POLY_{2m}}$ steps at odd $m$ and plateaus on $(2k{-}1, 2k)$, while $\kappa_{\Q_{2m}}$ locks onto $\kappa_{\POLY_{2m}}$ at every even $m$ and drops strictly below at every odd $m$, both consistent with convergence toward $(5-e)/2$ (Open Problem~\ref{prob:staircase-limit}). Inset: macro gap against $\kappa_{\CUT_{2m}} \to 2$. (b) Factorial decay of the step increments and the odd-$m$ quantum parity gap on a logarithmic scale.}
   \label{fig:staircase}
 \end{figure}
 
@@ -454,13 +456,13 @@ integrating over $t \in [0, 1]$ yields $\sum_{j=2}^\infty \frac{1}{j!j(j-1)} = 1
 \section{Formal and Exact Rational Verification}
 %======================================================================
 
-Every numerical, polyhedral, and structural claim in Theorems~\ref{thm:n6}--\ref{thm:qfail-staircase} has been verified through two independent deterministic pipelines, hosted at\\ \url{https://github.com/lluiseriksson/quantum-entropic-metric-geometry} (tag \texttt{v1.0.0}):
+Every numerical, polyhedral, and structural claim in Theorems~\ref{thm:n6}--\ref{thm:qfail-staircase} has been verified through two independent deterministic pipelines, hosted at\\ \url{https://github.com/lluiseriksson/quantum-entropic-metric-geometry} (tag \texttt{v1.0.1}):
 \begin{enumerate}[leftmargin=1.8em]
   \item \textbf{Exact Rational Python Verifier} (\path{code/verify_quantum_entropic_metrics.py}, \path{tests/test_verification.py}): uses \texttt{scipy.optimize.linprog} solely to locate candidate supports and then performs all polyhedral enumerations (\texttt{cdd.gmp} and exact Fukuda--Prodon Double Description), linear system inversions (sparse \texttt{DomainMatrix} over $\mathbb{Q}$), primal feasibility checks, and Farkas dual identity verifications strictly in exact integer and \texttt{fractions.Fraction} arithmetic. All $4$ module-level test suites in \texttt{pytest} pass cleanly, covering all $296$ rays of $\MET_6$, all $1736$ rays of $\POLY_6$ (with exact rank-$14$ tightness verification), all $112$ connected $6$-vertex graphs, all $853$ connected $7$-vertex graphs, and the full $m=3\dots 18$ parity staircase.
   \item \textbf{Targeted Lean~4.36.0 Kernel Mechanization} (\path{lean/QuantumEntropicMetrics.lean}): compiles with \texttt{lean -DwarningAsError=true} with $0$ errors, $0$ warnings, $0$ imports, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $0$ \texttt{Classical.choice} axioms (verified via \texttt{\#print axioms}). It proves: (i) the general integer Conic Farkas Distortion Theorem (\texttt{farkas\_\allowbreak distortion\_\allowbreak bound}); (ii) purification duality (\texttt{purification\_\allowbreak ssa\_\allowbreak gives\_wm}); (iii) isometric restriction validity for $\QCONE_n$ (\texttt{isometric\_\allowbreak restriction\_\allowbreak preserves\_qcone}); (iv) the $\CB_4^+$ triangle violation under $S(i|j)\ge 0$; (v) the Segre quadric $Q^+(3,\F)$ incidence and rank-one intersection identities over an arbitrary field (\texttt{segre\_\allowbreak same\_\allowbreak regulus\_\allowbreak disjoint}, \texttt{segre\_\allowbreak opp\_\allowbreak regulus\_\allowbreak rank\_one}); (vi) $F_4 \ge 0$ across all $128$ classical cuts and $21$ Bell pairs together with $F_4(d_{\mathrm{Rem}\#4})=-1$; and (vii) unconditional kernel-verified distortion bounds for $K_{3,3}-e$ ($9/8$), $\mathrm{QFail1}$ ($21/20$), $\mathrm{QFail2}$ ($41/40$), and $K_{5,5}-M$ at $m=5$ ($12/11$).
 \end{enumerate}
 
-\paragraph{Attribution and Verification Scope.} Classical variation-of-information metrics trace to Rajski~\cite{rajski1961}, algorithmic information distance to Bennett et al.~\cite{bennett1998}, Hutter~\cite{hutter2025}, and Hou~\cite{hou2026}, non-Shannon polymatroid facets to Zhang and Yeung~\cite{zhangyeung1998}, basic quantum entropy inequalities to Pippenger~\cite{pippenger2003} and Linden--Winter~\cite{lindenwinter2005}, and quantum state merging to Horodecki, Oppenheim, and Winter~\cite{how2005}. Our exact rational certifications hold unconditionally for $n \le 7$ and $m \le 18$; the persistence of~\eqref{eq:poly-step-law} for $m \ge 19$ is stated below as an open problem rather than a proved theorem. Parts of the computational exploration, exact certificate extraction, and Lean~4 proof engineering were carried out with Google Antigravity AI assistance under author supervision and independent exact-rational and kernel verification.
+\paragraph{Attribution and Verification Scope.} Classical variation-of-information metrics trace to Rajski~\cite{rajski1961}, polyhedral cut and metric cones to Deza and Laurent~\cite{dezalaurent1997}, algorithmic information distance to Bennett et al.~\cite{bennett1998}, Hutter~\cite{hutter2025}, and Hou~\cite{hou2026}, non-Shannon polymatroid facets to Zhang and Yeung~\cite{zhangyeung1998}, strong subadditivity of von Neumann entropy to Lieb and Ruskai~\cite{liebruskai1973}, quantum entropy cones to Pippenger~\cite{pippenger2003} and Linden--Winter~\cite{lindenwinter2005}, and quantum state merging to Horodecki, Oppenheim, and Winter~\cite{how2005}. Our exact rational certifications hold unconditionally for $n \le 7$ and $m \le 18$; the persistence of~\eqref{eq:poly-step-law} for $m \ge 19$ is stated below as an open problem rather than a proved theorem. Parts of the computational exploration, exact certificate extraction, and Lean~4 proof engineering were carried out with Google Antigravity AI assistance under author supervision and independent exact-rational and kernel verification.
 
 %======================================================================
 \section{Open Problems}
@@ -471,7 +473,7 @@ In our classification of the $14$ graphs in $\Q_7 \setminus (\POLY_7 \cup \Mcb_7
 \end{problem}
 
 \begin{problem}[Analytic Proof of the $(5-e)/2$ Staircase Limit]\label{prob:staircase-limit}
-Establish analytically for all $m \ge 3$ that $\kappa_{\POLY_{2m}}(K_{m,m}-M)$ equals the partial sum~\eqref{eq:poly-step-law} and that $\kappa_{\Q_{2m}}(K_{m,m}-M) = \kappa_{\POLY_{2m}}(K_{m,m}-M)$ for every even $m = 2k$. Together with the isometric sandwich $\kappa_{\POLY_{2k-2}} \le \kappa_{\Q_{2k-1}} \le \kappa_{\POLY_{2k-1}}$, this would rigorously prove
+Establish analytically for all $m \ge 3$ that $\kappa_{\POLY_{2m}}(K_{m,m}-M)$ equals the partial sum~\eqref{eq:poly-step-law} and that $\kappa_{\Q_{2m}}(K_{m,m}-M) = \kappa_{\POLY_{2m}}(K_{m,m}-M)$ for every even $m = 2k$. Together with the isometric sandwich $\kappa_{\POLY_{4k-4}} \le \kappa_{\Q_{4k-2}} \le \kappa_{\POLY_{4k-2}}$ for $k \ge 3$, this would rigorously prove
 \[
   \lim_{m\to\infty} \kappa_{\Q_{2m}}(K_{m,m}-M) = \lim_{m\to\infty} \kappa_{\POLY_{2m}}(K_{m,m}-M) = \frac{5-e}{2}.
 \]
@@ -526,13 +528,23 @@ IEEE Transactions on Information Theory \textbf{58} (2012), no.~6, 3657--3663.
 
 \bibitem{hutter2025}
 M.~Hutter,
-\emph{Metric properties of algorithmic information distances},
+\emph{Properties of Algorithmic Information Distance},
 \href{https://arxiv.org/abs/2507.21988}{arXiv:2507.21988} (2025).
 
 \bibitem{hou2026}
-Z.~Hou,
-\emph{On generalized algorithmic information metric geometry},
+F.~Hou,
+\emph{Complete bipartite embeddings, lattice non-embeddability, and non-Euclidean powers of information distance},
 \href{https://arxiv.org/abs/2609.38919}{arXiv:2609.38919} (2026).
+
+\bibitem{liebruskai1973}
+E.~H. Lieb and M.~B. Ruskai,
+\emph{Proof of the strong subadditivity of quantum-mechanical entropy},
+Journal of Mathematical Physics \textbf{14} (1973), 1938--1941.
+
+\bibitem{dezalaurent1997}
+M.~M. Deza and M.~Laurent,
+\emph{Geometry of Cuts and Metrics},
+Algorithms and Combinatorics \textbf{15}, Springer, 1997.
 
 \end{thebibliography}
 
