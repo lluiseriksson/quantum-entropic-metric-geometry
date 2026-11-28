@@ -31,6 +31,9 @@ def test_theorem_1_n6_hierarchy():
     assert t1["MET6_orbits"] == 8
     assert len(t1["CB6_plus_orbits"]) == 8
     assert len(t1["D4_K33e_proof"]) == 10
+    assert t1["K33e_primal_h_verified"] is True
+    assert t1["K33e_primal_num_ineqs"] == 246
+    assert set(t1["K33e_primal_d"]) == {"9/8", "2", "3"}
     assert t1["POLY6_rays"] == 1736
     assert len(t1["POLY6_orbits"]) == 12
     assert t1["POLY6_orbits"][8]["kappa_POLY_ZY"] == "31/30"

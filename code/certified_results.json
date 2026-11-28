@@ -193,6 +193,25 @@
         ]
       }
     ],
+    "K33e_primal_h_verified": true,
+    "K33e_primal_num_ineqs": 246,
+    "K33e_primal_d": [
+      "2",
+      "2",
+      "9/8",
+      "9/8",
+      "9/8",
+      "2",
+      "9/8",
+      "9/8",
+      "9/8",
+      "9/8",
+      "9/8",
+      "3",
+      "2",
+      "2",
+      "2"
+    ],
     "POLY6_rays": 1736,
     "POLY6_orbits": [
       {
@@ -1696,5 +1715,5 @@
       ]
     }
   },
-  "elapsed_seconds": 103.37
+  "elapsed_seconds": 106.8
 }

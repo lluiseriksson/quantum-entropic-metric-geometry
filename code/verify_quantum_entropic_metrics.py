@@ -772,6 +772,38 @@ def verify_theorem_1() -> dict[str, Any]:
     res_k33e = exact_certify_cone_H(list(orbit8), ineqs_p6, D6)
     assert res_k33e["kappa"] == Fraction(9, 8)
 
+    # Explicitly verify closed-form D_4-symmetric primal polymatroid h in Gamma_6
+    # achieving d_{K_{3,3}-e} <= Pi_6(h) <= (9/8) * d_{K_{3,3}-e}
+    # (9/8 on edges, 2 on same-side pairs, 3 on missing edge (2,5))
+    def _h_k33e_primal(X: int) -> Fraction:
+        if (X & ((1 << 2) | (1 << 5))) == ((1 << 2) | (1 << 5)):
+            return Fraction(3)
+        p = (X & 0b000111).bit_count()
+        q = (X & 0b111000).bit_count()
+        if p + q == 1:
+            return Fraction(3, 2)
+        if p == 1 and q == 1:
+            return Fraction(33, 16)
+        pair = (max(p, q), min(p, q))
+        if pair == (2, 0):
+            return Fraction(5, 2)
+        if pair == (2, 1):
+            return Fraction(21, 8)
+        if pair == (2, 2):
+            return Fraction(11, 4)
+        return Fraction(23, 8)
+
+    h_k33e_vec = [_h_k33e_primal(m) for m in range(1, 64)]
+    assert len(ineqs_p6) == 246
+    for _, _, row in ineqs_p6:
+        assert sum((row[k] * h_k33e_vec[k] for k in range(63)), Fraction(0)) >= 0
+    d_k33e_primal = [sum((D6[r][k] * h_k33e_vec[k] for k in range(63)), Fraction(0)) for r in range(15)]
+    d_k33e_raw = [nx.shortest_path_length(G_k33e, i, j) for i, j in plist6]
+    for r, (i, j) in enumerate(plist6):
+        expected_val = Fraction(9, 8) if G_k33e.has_edge(i, j) else (Fraction(3) if (i, j) == (2, 5) else Fraction(2))
+        assert d_k33e_primal[r] == expected_val
+        assert d_k33e_raw[r] <= d_k33e_primal[r] <= Fraction(9, 8) * d_k33e_raw[r]
+
     # Construct and verify the exact integer 10-orbit D_4-symmetrized Shannon Farkas proof of I_{K_{3,3}-e} >= 0!
     d_k33e = [nx.shortest_path_length(G_k33e, i, j) for i, j in plist6]
     # Canonical K_{3,3}-e separating inequality:
@@ -963,6 +995,9 @@ def verify_theorem_1() -> dict[str, Any]:
     out["MET6_orbits"] = len(reps6)
     out["CB6_plus_orbits"] = cb6_orbit_certs
     out["D4_K33e_proof"] = d4_proof
+    out["K33e_primal_h_verified"] = True
+    out["K33e_primal_num_ineqs"] = len(ineqs_p6)
+    out["K33e_primal_d"] = [str(x) for x in d_k33e_primal]
     out["POLY6_rays"] = len(dd_rays)
     out["POLY6_orbits"] = orbit12_summary
     out["n6_graphs_total"] = len(g6)
