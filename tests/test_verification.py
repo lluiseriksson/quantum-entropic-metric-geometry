@@ -71,9 +71,11 @@ def test_theorem_3_qfail_and_staircase(theorem_2_data):
     assert set(qfail_map.keys()) == {"G708", "G873"}
     assert qfail_map["G708"]["kappa_Q"] == "21/20"
     assert qfail_map["G708"]["pure_primal_verified"] is True
+    assert qfail_map["G708"]["num_ineq_checked"] == 896
     assert len(qfail_map["G708"]["pure_primal_orbits"]) == 26
     assert qfail_map["G873"]["kappa_Q"] == "41/40"
     assert qfail_map["G873"]["pure_primal_verified"] is True
+    assert qfail_map["G873"]["num_ineq_checked"] == 896
     assert len(qfail_map["G873"]["pure_primal_orbits"]) == 26
 
     t3 = vq.verify_theorem_3_staircase()

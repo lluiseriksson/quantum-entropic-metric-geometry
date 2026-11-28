@@ -652,6 +652,7 @@
         "n_ssa": 30,
         "n_wm": 6,
         "pure_primal_verified": true,
+        "num_ineq_checked": 896,
         "pure_primal_lcm": 40,
         "pure_primal_orbits": [
           {
@@ -981,6 +982,7 @@
         "n_ssa": 36,
         "n_wm": 10,
         "pure_primal_verified": true,
+        "num_ineq_checked": 896,
         "pure_primal_lcm": 80,
         "pure_primal_orbits": [
           {
@@ -1694,5 +1696,5 @@
       ]
     }
   },
-  "elapsed_seconds": 98.89
+  "elapsed_seconds": 103.37
 }

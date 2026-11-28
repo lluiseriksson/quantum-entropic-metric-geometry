@@ -135,8 +135,8 @@ def make_figure_1():
     ax.text(8.63, 3.30, "22 fail POLY$_7$ only", ha="center", va="center", fontsize=7.8, color="#1e3a8a", zorder=5)
     ax.text(7.37, 3.36, "703 in\n$\\cap$", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#0f172a", zorder=5)
 
-    ax.text(7.48, 2.34, "14 Rem in $\\mathcal{Q}_7 \\setminus (\\mathrm{POLY}_7 \\cup \\mathcal{M}_7^{\\mathrm{cb}})$ (6 in GHZ+$\\mathbb{F}_2^4$-spread)",
-            ha="center", va="center", fontsize=7.2, color="#475569")
+    ax.text(7.48, 2.34, "14 Rem in $\\mathcal{Q}_7 \\setminus (\\mathrm{POLY}_7 \\cup \\mathcal{M}_7^{\\mathrm{cb}})$ (6 in cuts/Bell/GHZ/$\\mathbb{F}_2^4$-spread)",
+            ha="center", va="center", fontsize=6.7, color="#475569")
 
     # Outside Q_7: QFail1 and QFail2!
     qf_box = FancyBboxPatch((5.08, 0.35), 4.80, 1.25, boxstyle="round,pad=0.1,rounding_size=0.16",

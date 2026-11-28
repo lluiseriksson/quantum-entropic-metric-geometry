@@ -1135,7 +1135,8 @@ def verify_theorem_2_and_qfail() -> dict[str, Any]:
             assert rc_pure["kappa"] == c_q["kappa"]
             h_orb = rc_pure["primal_s"]
             h_pure_full = [Fraction(0) if m == 127 else h_orb[m_to_orb_p[m]] for m in range(1, 128)]
-            # Explicitly assert ALL 756 elemental SSA+WM inequalities and ALL 21 distances hold on h_pure_full!
+            # Explicitly assert ALL 896 elemental SSA+WM inequalities (672 SSA + 224 WM) and ALL 21 distances hold on h_pure_full!
+            assert len(ineqs_q7) == 896
             for _, _, r in ineqs_q7:
                 assert sum((r[k] * h_pure_full[k] for k in range(127)), Fraction(0)) >= 0
             for r_idx in range(21):
@@ -1165,6 +1166,7 @@ def verify_theorem_2_and_qfail() -> dict[str, Any]:
                 "n_ssa": sum(1 for (k, _), _ in c_q["dual"]["y"] if k == "SSA"),
                 "n_wm": sum(1 for (k, _), _ in c_q["dual"]["y"] if k == "WM"),
                 "pure_primal_verified": True,
+                "num_ineq_checked": len(ineqs_q7),
                 "pure_primal_lcm": lcm_p,
                 "pure_primal_orbits": pure_orbit_table,
             })
