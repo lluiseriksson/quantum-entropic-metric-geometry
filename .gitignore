@@ -1,0 +1,19 @@
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Python / pytest caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local exploratory scratch scripts
+scratch/
+
+# Lean intermediate files if any
+lean/*.olean
+lean/.lake/
