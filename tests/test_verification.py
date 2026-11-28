@@ -25,6 +25,8 @@ def test_cb4_plus_triangle_violation():
 
 def test_theorem_1_n6_hierarchy():
     t1 = vq.verify_theorem_1()
+    assert t1["K23_CB5_plus_min_cond"] == "0"
+    assert t1["K23_CB5_plus_singletons"] == ["3/2", "1/2", "3/2", "5/2", "3/2"]
     assert t1["MET6_rays"] == 296
     assert t1["MET6_orbits"] == 8
     assert len(t1["CB6_plus_orbits"]) == 8
@@ -68,7 +70,11 @@ def test_theorem_3_qfail_and_staircase(theorem_2_data):
     qfail_map = {q["name"]: q for q in t2["n7_fail_Q"]}
     assert set(qfail_map.keys()) == {"G708", "G873"}
     assert qfail_map["G708"]["kappa_Q"] == "21/20"
+    assert qfail_map["G708"]["pure_primal_verified"] is True
+    assert len(qfail_map["G708"]["pure_primal_orbits"]) == 26
     assert qfail_map["G873"]["kappa_Q"] == "41/40"
+    assert qfail_map["G873"]["pure_primal_verified"] is True
+    assert len(qfail_map["G873"]["pure_primal_orbits"]) == 26
 
     t3 = vq.verify_theorem_3_staircase()
     rows = {r["m"]: r for r in t3["staircase"]}

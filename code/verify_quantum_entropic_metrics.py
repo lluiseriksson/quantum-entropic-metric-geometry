@@ -691,6 +691,22 @@ def verify_theorem_1() -> dict[str, Any]:
             s_k23 = subspace_entropy_vec([[], [0b01], [0b10], [0b11], [0b01, 0b10]], F_q=2)
             d_k23 = tuple(sum(D5[r][k] * s_k23[k] for k in range(31)) for r in range(10))
             assert d_k23 == k23_rep
+            # Explicit 5-atom CB_5^+ witness for K_{2,3} on {0,4} U {1,2,3}
+            s_k23_cb5 = {0: Fraction(0)}
+            for X in range(1, 32):
+                s_k23_cb5[X] = (
+                    Fraction(1, 2) * (1 if (X & 8) else 0)
+                    + Fraction(1, 2) * (1 if (X & 27) else 0)
+                    + Fraction(1, 1) * (1 if (X & 28) else 0)
+                    + Fraction(1, 2) * (1 if (X & 5).bit_count() == 1 else 0)
+                    + Fraction(1, 2) * (1 if (X & 9).bit_count() == 1 else 0)
+                )
+            k23_conds = [s_k23_cb5[(1 << i) | (1 << j)] - s_k23_cb5[1 << j] for i in range(5) for j in range(5) if i != j]
+            assert min(k23_conds) == 0
+            k23_cb5_d = tuple(2 * s_k23_cb5[(1 << i) | (1 << j)] - s_k23_cb5[1 << i] - s_k23_cb5[1 << j] for i, j in plist)
+            assert k23_cb5_d == k23_rep
+            out["K23_CB5_plus_min_cond"] = str(min(k23_conds))
+            out["K23_CB5_plus_singletons"] = [str(s_k23_cb5[1 << i]) for i in range(5)]
 
     # 2. MET_6 exact DD (296 rays, 8 S_6-orbits)
     rows6, plist6, pidx6 = metric_inequalities(6, include_nonneg=False)
@@ -1094,6 +1110,50 @@ def verify_theorem_2_and_qfail() -> dict[str, Any]:
         if c_poly["kappa"] > 1 and c_cb["kappa"] > 1:
             fail_both7.append((idx, G.name, str(c_poly["kappa"]), str(c_cb["kappa"])))
         if c_q["kappa"] > 1:
+            # Verify an exact Aut(G)-symmetric pure-state primal in QCONE_7 (S([7])=0, S(X)=S([7]\X))
+            aut_g = [
+                perm for perm in itertools.permutations(range(7))
+                if all(G.has_edge(i, j) == G.has_edge(perm[i], perm[j]) for i, j in plist7)
+            ]
+            pure_orbs: dict[int, list[int]] = {}
+            for m in range(1, 127):
+                c1 = min(sum((1 << perm[b]) for b in range(7) if (m >> b) & 1) for perm in aut_g)
+                m2 = 127 ^ m
+                c2 = min(sum((1 << perm[b]) for b in range(7) if (m2 >> b) & 1) for perm in aut_g)
+                pure_orbs.setdefault(min(c1, c2), []).append(m)
+            orb_keys_p = sorted(pure_orbs.keys())
+            m_to_orb_p = {m: oi for oi, ok in enumerate(orb_keys_p) for m in pure_orbs[ok]}
+            P_red = np.zeros((127, len(orb_keys_p)), dtype=int)
+            for m in range(1, 127):
+                P_red[m - 1, m_to_orb_p[m]] = 1
+            M_full = np.array([r for _, _, r in ineqs_q7], dtype=int)
+            uniq_M = np.unique(M_full @ P_red, axis=0)
+            D_red = np.array(D7, dtype=int) @ P_red
+            iq_red = [("Q", i, [int(x) for x in row]) for i, row in enumerate(uniq_M)]
+            D_red_list = [[int(x) for x in row] for row in D_red]
+            rc_pure = exact_certify_cone_H(d, iq_red, D_red_list, need_dual_if_fail=False)
+            assert rc_pure["kappa"] == c_q["kappa"]
+            h_orb = rc_pure["primal_s"]
+            h_pure_full = [Fraction(0) if m == 127 else h_orb[m_to_orb_p[m]] for m in range(1, 128)]
+            # Explicitly assert ALL 756 elemental SSA+WM inequalities and ALL 21 distances hold on h_pure_full!
+            for _, _, r in ineqs_q7:
+                assert sum((r[k] * h_pure_full[k] for k in range(127)), Fraction(0)) >= 0
+            for r_idx in range(21):
+                dv = sum((D7[r_idx][k] * h_pure_full[k] for k in range(127)), Fraction(0))
+                assert d[r_idx] <= dv <= c_q["kappa"] * d[r_idx]
+            lcm_p = 1
+            for x in h_orb:
+                lcm_p = math.lcm(lcm_p, x.denominator)
+            pure_orbit_table = []
+            for oi, ok in enumerate(orb_keys_p):
+                rep_m = min(pure_orbs[ok], key=lambda x: (x.bit_count(), x))
+                pure_orbit_table.append({
+                    "orb": oi,
+                    "mult": len(pure_orbs[ok]),
+                    "rep": [b for b in range(7) if (rep_m >> b) & 1],
+                    "val": str(h_orb[oi]),
+                    "scaled": int(h_orb[oi] * lcm_p),
+                })
             fail_q7.append({
                 "atlas_idx": idx,
                 "name": G.name,
@@ -1104,6 +1164,9 @@ def verify_theorem_2_and_qfail() -> dict[str, Any]:
                 "n_dual_terms": len(c_q["dual"]["y"]),
                 "n_ssa": sum(1 for (k, _), _ in c_q["dual"]["y"] if k == "SSA"),
                 "n_wm": sum(1 for (k, _), _ in c_q["dual"]["y"] if k == "WM"),
+                "pure_primal_verified": True,
+                "pure_primal_lcm": lcm_p,
+                "pure_primal_orbits": pure_orbit_table,
             })
 
     assert len(fail_poly7) == 38
