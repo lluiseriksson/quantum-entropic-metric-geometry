@@ -1,7 +1,7 @@
 # Quantum Entropic Metric Geometry
 
 **How Entanglement Reshapes Information Distance Cones**  
-**Author:** Lluis Eriksson ([ORCID: 0009-0006-7494-9040](https://orcid.org/0009-0006-7494-9040), `editor@airr.science`)  
+**Author:** Lluis Eriksson (`editor@airr.science`)  
 **Release:** `v1.0.4`  
 **Licensing:** Verification code and Lean 4 proofs under **MIT**; monograph and figures under **CC-BY-4.0** (see [`LICENSE`](LICENSE)).
 
